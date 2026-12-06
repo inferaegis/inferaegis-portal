@@ -1,6 +1,5 @@
 ---
-draft: true
-date: 2026-12-13
+date: 2026-12-06
 categories:
   - Basics
 ---
