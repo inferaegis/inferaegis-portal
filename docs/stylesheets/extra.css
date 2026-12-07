@@ -13,6 +13,8 @@
   --md-accent-fg-color--transparent: rgba(15, 118, 110, 0.1);  /* active menu item */
   --md-typeset-a-color: #0F766E;
   --ia-header-border: #D0D7DE;
+  --ia-lede-color: #3D444D;
+  --ia-heading-color: #1F2328;
 }
 
 /* Dark mode: theme's dark background, lighter teal so links stay readable. */
@@ -25,6 +27,8 @@
   --md-accent-fg-color--transparent: rgba(94, 234, 212, 0.1);
   --md-typeset-a-color: #5EEAD4;
   --ia-header-border: rgba(240, 246, 252, 0.14);
+  --ia-lede-color: rgba(226, 228, 233, 0.9);
+  --ia-heading-color: #F0F3F6;
 }
 
 /* Header: page-coloured with a thin bottom border, not a colour block. */
@@ -61,4 +65,97 @@
   color: var(--md-primary-bg-color);
   background-color: var(--md-primary-fg-color);
   border-color: var(--md-primary-fg-color);
+}
+
+/* ---- Reading design (7 Dec 2026, second pass): make posts read like a
+   blog, not documentation. Typography and hierarchy only, no new colours. */
+
+/* Slightly larger body text (17px) for long-form reading. */
+.md-typeset {
+  font-size: 0.85rem;
+}
+
+/* Page title: bigger, bolder, tighter. */
+.md-typeset h1 {
+  font-size: 2.1em;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ia-heading-color);
+  margin-bottom: 0.8em;
+}
+
+/* Opening paragraph (the "lede") a little larger and softer. */
+.md-typeset h1 + p {
+  font-size: 1.15em;
+  line-height: 1.65;
+  color: var(--ia-lede-color);
+}
+
+/* Section headings: clear steps in the hierarchy. */
+.md-typeset h2 {
+  color: var(--ia-heading-color);
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.md-typeset h3 {
+  font-weight: 650;
+}
+
+/* Links: always underlined in teal, thicker on hover. */
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.md-typeset a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Tables: light rounded frame, teal-tinted header row. */
+.md-typeset table:not([class]) {
+  border-radius: 0.4rem;
+  overflow: hidden;
+  font-size: 0.9em;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+/* Buttons: solid teal, the one clear call to action. */
+.md-typeset .md-button {
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  text-decoration: none;
+}
+
+/* Blog index: each post as a quiet card; title as the link. */
+.md-post--excerpt {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--ia-header-border);
+  border-radius: 0.6rem;
+}
+.md-post--excerpt .md-post__content h2 {
+  margin-top: 0.3em;
+  font-size: 1.5em;
+}
+.md-post--excerpt .md-post__content h2 a {
+  text-decoration: none;
+}
+
+/* Top tabs (Home, Blog): page-coloured like the header, teal when active. */
+.md-tabs {
+  color: var(--md-default-fg-color);
+  background-color: var(--md-default-bg-color);
+  border-bottom: 1px solid var(--ia-header-border);
+}
+.md-tabs__link {
+  opacity: 0.75;
+}
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--md-typeset-a-color);
+  opacity: 1;
 }
