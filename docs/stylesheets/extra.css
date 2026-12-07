@@ -1,0 +1,64 @@
+/* Inferaegis site styling (decided 7 Dec 2026, see the content plan).
+   Minimal on purpose: one accent colour, readable column, more spacing. */
+
+/* Light mode: white page, near-black text, deep teal accent. */
+:root,
+[data-md-color-scheme="default"] {
+  --md-default-fg-color: #1F2328;
+  --md-primary-fg-color: #0F766E;        /* teal: links, buttons */
+  --md-primary-fg-color--light: #14B8A6;
+  --md-primary-fg-color--dark: #115E59;
+  --md-primary-bg-color: #FFFFFF;        /* text on teal buttons */
+  --md-accent-fg-color: #115E59;         /* hover: a darker teal */
+  --md-accent-fg-color--transparent: rgba(15, 118, 110, 0.1);  /* active menu item */
+  --md-typeset-a-color: #0F766E;
+  --ia-header-border: #D0D7DE;
+}
+
+/* Dark mode: theme's dark background, lighter teal so links stay readable. */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #5EEAD4;
+  --md-primary-fg-color--light: #99F6E4;
+  --md-primary-fg-color--dark: #2DD4BF;
+  --md-primary-bg-color: #0B1F1C;        /* dark text on light-teal buttons */
+  --md-accent-fg-color: #99F6E4;
+  --md-accent-fg-color--transparent: rgba(94, 234, 212, 0.1);
+  --md-typeset-a-color: #5EEAD4;
+  --ia-header-border: rgba(240, 246, 252, 0.14);
+}
+
+/* Header: page-coloured with a thin bottom border, not a colour block. */
+.md-header {
+  border-bottom: 1px solid var(--ia-header-border);
+  box-shadow: none;
+}
+
+/* Narrower reading column, more line height and spacing.
+   This theme sets 1rem = 20px and body text = 16px, so 34rem (680px)
+   is about 43 characters-widths of 16px text, the ~43rem the spec means. */
+.md-content__inner {
+  max-width: 34rem;
+}
+.md-typeset {
+  line-height: 1.75;
+}
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  margin-bottom: 1.1em;
+}
+.md-typeset h2 {
+  margin-top: 2.2em;
+}
+
+/* Buttons use the accent (the theme defaults them to grey). */
+.md-typeset .md-button {
+  color: var(--md-typeset-a-color);
+  border-color: var(--md-typeset-a-color);
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+}
