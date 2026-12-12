@@ -159,10 +159,11 @@ they are not the same component.
   built or packaged against particular CUDA versions and may include
   compiled GPU code.
 
-As a result, the CUDA version reported by a host utility is not
-necessarily the same as the CUDA runtime libraries used by Python inside
-a container. Inspect the environment in which the inference process
-actually runs.
+In particular, the `CUDA Version` shown by `nvidia-smi` describes the
+CUDA level supported by the installed driver; it does not identify the
+CUDA runtime libraries that a Python process has loaded. A container may
+use CUDA runtime libraries supplied by its image or framework environment.
+Inspect the environment in which the inference process actually runs.
 
 ## The API: how applications reach the model
 
