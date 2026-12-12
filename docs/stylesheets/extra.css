@@ -104,16 +104,17 @@
 }
 
 .md-typeset h1 {
-  margin: 0 0 0.65em;
-  font-size: clamp(2rem, 3.4vw, 2.55rem);
-  font-weight: 760;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
+  margin: 0 0 0.52em;
+  font-size: clamp(1.9rem, 2.45vw, 2.2rem);
+  font-weight: 710;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
 }
 
 .md-typeset h1 + p {
   max-width: 42rem;
-  margin-bottom: 1.8em;
+  margin-top: 0;
+  margin-bottom: 1.65em;
   color: var(--ia-lede);
   font-size: 1.12em;
   line-height: 1.68;
