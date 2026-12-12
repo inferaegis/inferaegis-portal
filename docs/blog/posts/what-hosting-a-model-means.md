@@ -4,7 +4,9 @@ categories:
   - Basics
 ---
 
-# What "hosting a model" means
+# Beyond the Model: What It Takes to Run an LLM
+
+*The weights, inference runtime, GPU software stack and API behind a working LLM deployment.*
 
 "We host the model ourselves" sounds like one thing. In practice, it
 describes several components working together: the **model weights**, an
