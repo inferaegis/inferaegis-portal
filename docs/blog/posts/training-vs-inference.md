@@ -52,7 +52,7 @@ flowchart LR
     B --> C[Predictions and loss]
     C --> D[Backpropagation]
     D --> E[Optimizer updates weights]
-    E --> B
+    E -->|next batch| B
 ```
 
 Training is not limited to creating a model from random initial weights. There are several common stages:
@@ -89,12 +89,13 @@ flowchart LR
     D --> E{Stop?}
     E -->|No| F[Append token to context]
     F --> C
-    E -->|Yes| G[Generated response]
+    E -->|Yes| G[Detokenize]
+    G --> H[Generated response]
 ```
 
 The key point: **ordinary inference does not update the model's weights**. The model uses what it learned during training to respond to the new input.
 
-A conversation can contain many messages, and the runtime may retain context in a KV cache to avoid recomputing earlier attention keys and values. That cache is temporary inference state; it is not the same as changing the model's learned weights.
+While generating a response, the runtime keeps the attention keys and values for tokens it has already processed in a **KV cache**, so it does not recompute them for every new token. Some engines, including vLLM, can also reuse cached blocks for a later request that starts with the same text (prefix caching). Either way, the cache is temporary inference state; it does not change the model's learned weights.
 
 A user's feedback also does not automatically retrain a model. Updating model behavior through fine-tuning or another training process is a separate workflow that requires data preparation, a training run and a new or updated model checkpoint.
 
@@ -129,7 +130,7 @@ That means inference has its own optimization questions:
 - How many requests can be served concurrently?
 - How much GPU memory does the model and its KV cache require?
 - What happens when requests have very different context lengths?
-- Does the driver, CUDA environment, framework build and runtime support the target GPU?
+- Do the driver, CUDA environment, framework build and runtime support the target GPU?
 
 These are serving and deployment questions. They are not answered by knowing only how the model was trained.
 
