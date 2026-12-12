@@ -46,7 +46,14 @@ A simplified training step looks like this:
 
 The process repeats over many batches and often across multiple passes through the training data. The model's parameters change as training progresses.
 
-<AsyncImage query="machine learning neural network training workflow forward pass loss backpropagation optimizer parameter update clean technical diagram" />
+```mermaid
+flowchart LR
+    A[Training examples] --> B[Forward pass]
+    B --> C[Predictions and loss]
+    C --> D[Backpropagation]
+    D --> E[Optimizer updates weights]
+    E --> B
+```
 
 Training is not limited to creating a model from random initial weights. There are several common stages:
 
@@ -74,7 +81,15 @@ For a text-generation model, the simplified flow is:
 5. The process repeats until generation stops or a configured limit is reached.
 6. The output tokens are converted back into text.
 
-<AsyncImage query="large language model inference request flow prompt tokens model next token generation output technical illustration" />
+```mermaid
+flowchart LR
+    A[New prompt] --> B[Tokenization]
+    B --> C[Model forward pass]
+    C --> D[Select next token]
+    D --> E{Stop?}
+    E -->|No| C
+    E -->|Yes| F[Generated response]
+```
 
 The key point: **ordinary inference does not update the model's weights**. The model uses what it learned during training to respond to the new input.
 
