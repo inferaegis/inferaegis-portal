@@ -1,161 +1,433 @@
-/* Inferaegis site styling (decided 7 Dec 2026, see the content plan).
-   Minimal on purpose: one accent colour, readable column, more spacing. */
+/*
+ * Inferaegis editorial design system
+ * A restrained technical-publishing layout: graphite, white and one teal accent.
+ */
 
-/* Light mode: white page, near-black text, deep teal accent. */
+/* Shared light-mode tokens */
 :root,
 [data-md-color-scheme="default"] {
   --md-default-fg-color: #1F2328;
-  --md-primary-fg-color: #0F766E;        /* teal: links, buttons */
+  --md-primary-fg-color: #0F766E;
   --md-primary-fg-color--light: #14B8A6;
   --md-primary-fg-color--dark: #115E59;
-  --md-primary-bg-color: #FFFFFF;        /* text on teal buttons */
-  --md-accent-fg-color: #115E59;         /* hover: a darker teal */
-  --md-accent-fg-color--transparent: rgba(15, 118, 110, 0.1);  /* active menu item */
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: #115E59;
+  --md-accent-fg-color--transparent: rgba(15, 118, 110, 0.09);
   --md-typeset-a-color: #0F766E;
-  --ia-header-border: #D0D7DE;
-  --ia-lede-color: #3D444D;
-  --ia-heading-color: #1F2328;
+
+  --ia-heading: #1F2328;
+  --ia-body: #343A40;
+  --ia-muted: #667085;
+  --ia-lede: #475467;
+  --ia-border: #E5E9E8;
+  --ia-border-strong: #D0D7DE;
+  --ia-surface: #F7F9F8;
+  --ia-surface-hover: #F1F5F4;
+  --ia-focus: rgba(15, 118, 110, 0.28);
 }
 
-/* Dark mode: theme's dark background, lighter teal so links stay readable. */
+/* Dark mode keeps the same hierarchy and uses a restrained teal accent. */
 [data-md-color-scheme="slate"] {
   --md-primary-fg-color: #5EEAD4;
   --md-primary-fg-color--light: #99F6E4;
   --md-primary-fg-color--dark: #2DD4BF;
-  --md-primary-bg-color: #0B1F1C;        /* dark text on light-teal buttons */
+  --md-primary-bg-color: #0B1F1C;
   --md-accent-fg-color: #99F6E4;
-  --md-accent-fg-color--transparent: rgba(94, 234, 212, 0.1);
+  --md-accent-fg-color--transparent: rgba(94, 234, 212, 0.10);
   --md-typeset-a-color: #5EEAD4;
-  --ia-header-border: rgba(240, 246, 252, 0.14);
-  --ia-lede-color: rgba(226, 228, 233, 0.9);
-  --ia-heading-color: #F0F3F6;
+
+  --ia-heading: #F0F3F6;
+  --ia-body: #D6DCE2;
+  --ia-muted: #9AA5B1;
+  --ia-lede: #C1CBD4;
+  --ia-border: rgba(240, 246, 252, 0.13);
+  --ia-border-strong: rgba(240, 246, 252, 0.20);
+  --ia-surface: rgba(255, 255, 255, 0.035);
+  --ia-surface-hover: rgba(255, 255, 255, 0.06);
+  --ia-focus: rgba(94, 234, 212, 0.32);
 }
 
-/* Header: page-coloured with a thin bottom border, not a colour block. */
+/* -------------------------------------------------------------------------
+   Global frame and reading measure
+   ------------------------------------------------------------------------- */
+
 .md-header {
-  border-bottom: 1px solid var(--ia-header-border);
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border-bottom: 1px solid var(--ia-border);
   box-shadow: none;
 }
 
-/* Narrower reading column, more line height and spacing.
-   This theme sets 1rem = 20px and body text = 16px, so 34rem (680px)
-   is about 43 characters-widths of 16px text, the ~43rem the spec means. */
+.md-header__title {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
 .md-content__inner {
-  max-width: 34rem;
+  max-width: 36rem;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
 }
+
+/* Keep long-form copy comfortable and predictable. */
 .md-typeset {
-  line-height: 1.75;
+  color: var(--ia-body);
+  font-size: 0.86rem;
+  line-height: 1.78;
 }
+
 .md-typeset p,
 .md-typeset ul,
 .md-typeset ol {
-  margin-bottom: 1.1em;
-}
-.md-typeset h2 {
-  margin-top: 2.2em;
+  margin-bottom: 1.05em;
 }
 
-/* Buttons use the accent (the theme defaults them to grey). */
-.md-typeset .md-button {
-  color: var(--md-typeset-a-color);
-  border-color: var(--md-typeset-a-color);
-}
-.md-typeset .md-button:hover,
-.md-typeset .md-button:focus {
-  color: var(--md-primary-bg-color);
-  background-color: var(--md-primary-fg-color);
-  border-color: var(--md-primary-fg-color);
+.md-typeset li {
+  padding-bottom: 0.18em;
 }
 
-/* ---- Reading design (7 Dec 2026, second pass): make posts read like a
-   blog, not documentation. Typography and hierarchy only, no new colours. */
-
-/* Slightly larger body text (17px) for long-form reading. */
-.md-typeset {
-  font-size: 0.85rem;
+.md-typeset li > p {
+  margin-bottom: 0.55em;
 }
 
-/* Page title: bigger, bolder, tighter. */
+/* -------------------------------------------------------------------------
+   Editorial type hierarchy
+   ------------------------------------------------------------------------- */
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--ia-heading);
+  font-family: inherit;
+  text-wrap: balance;
+}
+
 .md-typeset h1 {
-  font-size: 2.1em;
-  font-weight: 750;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  color: var(--ia-heading-color);
-  margin-bottom: 0.8em;
+  margin: 0 0 0.65em;
+  font-size: clamp(2rem, 3.4vw, 2.55rem);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
 }
 
-/* Opening paragraph (the "lede") a little larger and softer. */
 .md-typeset h1 + p {
-  font-size: 1.15em;
-  line-height: 1.65;
-  color: var(--ia-lede-color);
+  max-width: 42rem;
+  margin-bottom: 1.8em;
+  color: var(--ia-lede);
+  font-size: 1.12em;
+  line-height: 1.68;
 }
 
-/* Section headings: clear steps in the hierarchy. */
 .md-typeset h2 {
-  color: var(--ia-heading-color);
-  font-size: 1.35em;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  margin-top: 2.65em;
+  margin-bottom: 0.75em;
+  font-size: 1.42em;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
 }
+
 .md-typeset h3 {
+  margin-top: 1.9em;
+  margin-bottom: 0.55em;
+  font-size: 1.12em;
+  font-weight: 680;
+  letter-spacing: -0.012em;
+}
+
+.md-typeset h4 {
+  font-size: 1em;
   font-weight: 650;
 }
 
-/* Links: always underlined in teal, thicker on hover. */
+.md-typeset strong {
+  color: var(--ia-heading);
+  font-weight: 680;
+}
+
+/* -------------------------------------------------------------------------
+   Links, focus and inline code
+   ------------------------------------------------------------------------- */
+
 .md-typeset a {
+  color: var(--md-typeset-a-color);
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--md-typeset-a-color) 48%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 120ms ease, text-decoration-color 120ms ease;
 }
+
 .md-typeset a:hover {
+  text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
 }
 
-/* Tables: light rounded frame, teal-tinted header row. */
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--ia-focus);
+  outline-offset: 3px;
+}
+
+.md-typeset :not(pre) > code {
+  padding: 0.12em 0.34em;
+  border: 1px solid var(--ia-border);
+  border-radius: 0.28rem;
+  background: var(--ia-surface);
+  color: var(--ia-heading);
+  font-size: 0.86em;
+}
+
+/* -------------------------------------------------------------------------
+   Tables, code blocks and callouts
+   ------------------------------------------------------------------------- */
+
+.md-typeset__table {
+  max-width: 100%;
+}
+
 .md-typeset table:not([class]) {
-  border-radius: 0.4rem;
-  overflow: hidden;
-  font-size: 0.9em;
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ia-border);
+  border-radius: 0.5rem;
+  background: var(--md-default-bg-color);
+  font-size: 0.88em;
 }
+
 .md-typeset table:not([class]) th {
-  background-color: var(--md-accent-fg-color--transparent);
+  background: var(--ia-surface);
+  color: var(--ia-heading);
+  font-weight: 680;
 }
 
-/* Buttons: solid teal, the one clear call to action. */
-.md-typeset .md-button {
-  color: var(--md-primary-bg-color);
-  background-color: var(--md-primary-fg-color);
-  border-color: var(--md-primary-fg-color);
-  text-decoration: none;
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  border-color: var(--ia-border);
 }
 
-/* Blog index: each post as a quiet card; title as the link. */
+.md-typeset pre {
+  border: 1px solid var(--ia-border);
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+.md-typeset blockquote {
+  border-left-color: var(--md-primary-fg-color);
+  color: var(--ia-muted);
+}
+
+/* -------------------------------------------------------------------------
+   Blog cards and article metadata
+   Uses the native blog plugin's post and metadata elements.
+   ------------------------------------------------------------------------- */
+
 .md-post--excerpt {
-  padding: 1.2rem 1.4rem;
-  border: 1px solid var(--ia-header-border);
-  border-radius: 0.6rem;
+  margin: 1.15rem 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--ia-border);
+  border-radius: 0.65rem;
+  background: var(--ia-surface);
+  box-shadow: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
+
+.md-post--excerpt:hover {
+  border-color: var(--ia-border-strong);
+  background: var(--ia-surface-hover);
+}
+
 .md-post--excerpt .md-post__content h2 {
-  margin-top: 0.3em;
-  font-size: 1.5em;
+  margin: 0.15em 0 0.55em;
+  font-size: 1.38em;
+  font-weight: 720;
+  line-height: 1.3;
 }
+
 .md-post--excerpt .md-post__content h2 a {
+  color: var(--ia-heading);
   text-decoration: none;
 }
 
-/* Top tabs (Home, Blog): page-coloured like the header, teal when active. */
+.md-post--excerpt .md-post__content h2 a:hover {
+  color: var(--md-typeset-a-color);
+}
+
+.md-post__meta {
+  color: var(--ia-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.md-post__meta .md-post__title {
+  margin-bottom: 0.45rem;
+  color: var(--ia-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.md-post__meta .md-nav__link {
+  color: var(--ia-muted);
+  font-size: 0.72rem;
+}
+
+.md-post__meta .md-nav__link svg {
+  color: var(--ia-muted);
+  opacity: 0.8;
+}
+
+.md-post__meta .md-nav__link a {
+  color: var(--md-typeset-a-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.md-post__meta .md-nav__link a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.md-post__authors {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ia-border);
+}
+
+.md-post__back {
+  margin-bottom: 0.8rem;
+}
+
+.md-post__back .md-nav__link {
+  color: var(--md-typeset-a-color);
+  font-size: 0.76rem;
+  font-weight: 620;
+}
+
+/* -------------------------------------------------------------------------
+   Navigation: tabs, side navigation and breadcrumbs share one active state.
+   ------------------------------------------------------------------------- */
+
 .md-tabs {
   color: var(--md-default-fg-color);
-  background-color: var(--md-default-bg-color);
-  border-bottom: 1px solid var(--ia-header-border);
+  background: var(--md-default-bg-color);
+  border-bottom: 1px solid var(--ia-border);
 }
+
 .md-tabs__link {
-  opacity: 0.75;
+  position: relative;
+  min-height: 2.65rem;
+  color: var(--ia-muted);
+  font-size: 0.69rem;
+  font-weight: 620;
+  letter-spacing: 0.015em;
+  opacity: 1;
+  transition: color 120ms ease;
 }
+
 .md-tabs__link:hover,
 .md-tabs__item--active .md-tabs__link {
   color: var(--md-typeset-a-color);
   opacity: 1;
+}
+
+.md-tabs__item--active .md-tabs__link::after {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0;
+  left: 0.6rem;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--md-typeset-a-color);
+  content: "";
+}
+
+.md-nav__link {
+  border-radius: 0.3rem;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.md-nav__link:hover {
+  color: var(--md-typeset-a-color);
+  background: var(--ia-surface);
+}
+
+.md-nav__link--active,
+.md-nav__item--active > .md-nav__link {
+  color: var(--md-typeset-a-color);
+  font-weight: 680;
+}
+
+.md-nav__title {
+  color: var(--ia-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-path {
+  color: var(--ia-muted);
+  font-size: 0.68rem;
+}
+
+.md-path__link {
+  color: var(--ia-muted);
+}
+
+.md-path__link:hover {
+  color: var(--md-typeset-a-color);
+}
+
+/* A single, quiet treatment for the primary site action. */
+.md-typeset .md-button {
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 0.35rem;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-size: 0.76rem;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  border-color: var(--md-primary-fg-color--dark);
+  background: var(--md-primary-fg-color--dark);
+  color: var(--md-primary-bg-color);
+}
+
+/* -------------------------------------------------------------------------
+   Responsive adjustments
+   ------------------------------------------------------------------------- */
+
+@media screen and (max-width: 44rem) {
+  .md-content__inner {
+    padding-top: 1.4rem;
+    padding-bottom: 2.2rem;
+  }
+
+  .md-typeset h1 {
+    font-size: clamp(1.85rem, 7vw, 2.2rem);
+  }
+
+  .md-typeset h2 {
+    margin-top: 2.2em;
+  }
+
+  .md-post--excerpt {
+    padding: 1.1rem 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
