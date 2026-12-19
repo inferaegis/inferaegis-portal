@@ -16,6 +16,7 @@ When you download an AI model from the Hugging Face Hub, you may see a folder co
 - `model.safetensors.index.json`
 - `tokenizer.json`
 - `tokenizer_config.json`
+- `chat_template.jinja` (in some repositories)
 - `generation_config.json`
 - `README.md`
 
@@ -63,7 +64,7 @@ Depending on the model family, it may contain fields such as:
 - `hidden_size`: describes the width of the model's hidden representations.
 - `num_hidden_layers`: gives the number of transformer layers.
 - `num_attention_heads`: gives the number of attention heads.
-- `vocab_size`: describes the tokenizer vocabulary size.
+- `vocab_size`: describes the model's token-embedding / output vocabulary dimension; it can be larger than the tokenizer's actual vocabulary.
 - Context-related settings, whose names and interpretation vary by architecture.
 
 A simplified example might look like this:
@@ -112,7 +113,7 @@ A useful distinction:
 
 The configuration is not the model's learned knowledge by itself, and the weights are not useful without a compatible architecture and loading implementation.
 
-Safetensors reduces risks associated with pickle-based weight loading, but it does not make an entire model repository automatically trustworthy. Review the repository, its source and its license before using it. Be especially careful with custom code and any option that allows code from a model repository to execute.
+Safetensors reduces risks associated with pickle-based weight loading, but it does not make an entire model repository automatically trustworthy. Review the repository, its source and its license before using it. Be especially careful when enabling `trust_remote_code` (or the `--trust-remote-code` option for `vllm serve`): this allows custom code from the model repository to execute in your environment. Only enable it when you have reviewed and trust that code.
 
 ## 3. Why are there multiple model weight files?
 
@@ -142,7 +143,7 @@ For example, a simplified index might contain:
   },
   "weight_map": {
     "model.embed_tokens.weight": "model-00001-of-00004.safetensors",
-    "model.layers.0.weight": "model-00001-of-00004.safetensors",
+    "model.layers.0.self_attn.q_proj.weight": "model-00001-of-00004.safetensors",
     "lm_head.weight": "model-00004-of-00004.safetensors"
   }
 }
@@ -171,7 +172,7 @@ This file contains tokenizer settings and metadata. Depending on the model, it m
 - The tokenizer class.
 - Special-token definitions.
 - Model input-length metadata.
-- A chat template used to format conversational messages.
+- A chat template used to format conversational messages. In some newer repositories, this is stored separately as `chat_template.jinja` rather than inside `tokenizer_config.json`.
 
 The chat template is particularly important for instruction-tuned models. It defines how messages, roles and control tokens are arranged before the prompt is sent to the model.
 
@@ -203,7 +204,7 @@ Examples of settings you may encounter include:
 
 These settings influence how output is generated; they do not change the learned weights.
 
-The serving application or runtime may supply its own generation parameters. Therefore, the file's presence does not mean every deployment will use those defaults.
+The serving application or runtime may supply its own generation parameters. Therefore, the file's presence does not mean every deployment will use those defaults. In current vLLM documentation, `--generation-config` defaults to `auto`, which loads the model repository's generation configuration as default sampling parameters unless the request overrides them. Older vLLM releases documented different defaults, so check the documentation for the exact vLLM version you deploy and the value of this flag.
 
 ## 6. README.md: the model card and usage notes
 
@@ -257,7 +258,7 @@ Before starting a deployment, inspect the repository and answer these questions:
 | License and model card | License, restrictions and intended use | Download access is not the same as usage permission |
 | Runtime support | Architecture and features supported by your vLLM version | A valid model repository may still be incompatible with the runtime |
 
-vLLM generally loads models from the Hugging Face Hub or a local model path. Its supported-model documentation explains the architectures and backends it can use. However, a model's architecture appearing in a support list is only one part of deployment readiness. Confirm support for the specific vLLM release and model features you intend to use.
+vLLM generally loads models from the Hugging Face Hub or a local model path. Its supported-model documentation explains the architectures and backends it can use. A model that is not natively supported may still be usable through vLLM's Transformers modeling backend, provided its implementation and required features are compatible. However, a model's architecture appearing in a support list—or being usable through a fallback backend—is only one part of deployment readiness. Confirm support for the specific vLLM release and model features you intend to use.
 
 Also keep model revisions reproducible. A repository's `main` branch can change over time. For repeatable deployments, record the exact model revision or commit used, along with the serving-engine and environment versions.
 
@@ -280,7 +281,7 @@ The next step in this series is to understand how much GPU memory a model needs�
 ## Further reading
 
 - [Hugging Face: Transformers model repositories and their files](https://huggingface.co/docs/hub/transformers)
-- [Hugging Face: Loading models and sharded checkpoints](https://huggingface.co/docs/transformers/main/models)
+- [Hugging Face: Loading models and sharded checkpoints](https://huggingface.co/docs/transformers/models)
 - [Hugging Face: Safetensors](https://huggingface.co/docs/safetensors/index)
 - [vLLM: Supported models](https://docs.vllm.ai/en/latest/models/supported_models/)
 - [vLLM: Hugging Face integration](https://docs.vllm.ai/en/latest/design/huggingface_integration/)
