@@ -60,7 +60,7 @@ For most application teams building an assistant, start by evaluating an instruc
 
 Some models are trained or configured to spend more computation on multi-step problem solving. They may help with tasks that require complex reasoning, planning or code analysis.
 
-That does not make them automatically better for every workload. They can have different latency, output-length and serving characteristics. Test whether the improvement in task quality is worth the additional cost.
+That does not make them automatically better for every workload. Reasoning models may generate additional reasoning tokens before the final answer, increasing output length and therefore latency and serving cost. In vLLM, a supported reasoning model may require an appropriate `--reasoning-parser` to expose reasoning separately from the final answer. Some model families also use their chat template to control whether a thinking mode is enabled; check the model card and the serving documentation for the exact model and runtime. Test whether the improvement in task quality is worth the additional cost.
 
 ### Domain-specialised and fine-tuned models
 
@@ -70,7 +70,7 @@ Check what the model was trained to do, what data or methods are documented, and
 
 ### Quantized variants
 
-Quantization stores model weights using a lower-precision representation to reduce memory requirements and sometimes improve serving efficiency. It is a deployment variant, not a different task category.
+Quantization stores model weights—and, depending on the method, activations or KV-cache values—using lower-precision representations to reduce memory requirements and sometimes improve serving efficiency. It is a deployment variant, not a different task category.
 
 The trade-offs depend on the quantization method, model, runtime and hardware. Do not assume that every 4-bit or 8-bit version has identical quality or performance to the original checkpoint. Evaluate the exact quantized artifact you plan to deploy.
 
@@ -87,7 +87,7 @@ Not every AI workload needs a general-purpose generative LLM.
 | Conversational assistant | Instruction-tuned chat LLM | Instruction following, answer quality, turn handling and refusal behaviour |
 | Code generation or review | Code-capable instruct model | Correctness on your languages, frameworks, repository patterns and tests |
 | Document summarisation | Instruction-tuned LLM with suitable context | Coverage, factual consistency, omissions and summary length |
-| Structured extraction | Instruct model with structured-output support, or a task-specific model | Schema validity, field-level precision and handling of missing values |
+| Structured extraction | Instruct model plus serving-runtime support for structured output (constrained decoding), or a task-specific model | Schema validity, field-level precision and handling of missing values |
 | Classification | A classifier or compact instruction model | Precision, recall, class imbalance and consistency |
 | RAG answer generation | Instruction-tuned LLM plus a retrieval system | Grounded answers, citation accuracy and behaviour when evidence is missing |
 | Semantic search | Embedding model | Retrieval quality on your queries and documents |
@@ -95,7 +95,7 @@ Not every AI workload needs a general-purpose generative LLM.
 | Image-and-text understanding | Vision-language model | Accuracy on your actual image types and visual tasks |
 | Speech workloads | Speech recognition, speech generation or audio-language model | Transcription quality, language coverage and end-to-end latency |
 
-A useful distinction for Retrieval-Augmented Generation (RAG): the generative LLM is only one component. An embedding model converts queries and documents into vectors for retrieval; a reranker can then score and reorder the retrieved candidates. Selecting a larger chat model will not fix poor retrieval.
+A useful distinction for Retrieval-Augmented Generation (RAG): the generative LLM is only one component. An embedding model converts queries and documents into vectors for retrieval; a reranker can then score and reorder the retrieved candidates. Selecting a larger chat model will not fix poor retrieval. vLLM supports both generative models and pooling models used for tasks such as embeddings and scoring; check the supported-models documentation for the exact model, task and vLLM release rather than assuming every embedding or reranking checkpoint is supported.
 
 ## Shortlist model families, then inspect the exact checkpoint
 
@@ -146,7 +146,7 @@ Ask how much input your application really needs. A short customer query, a few 
 Validate:
 
 1. The model's documented context limit.
-2. Whether the tokenizer and serving runtime support the intended length.
+2. Whether the model configuration (including any required RoPE-scaling settings) supports the intended length, and whether the serving runtime is configured for it. In vLLM, check `--max-model-len` and confirm that enough KV-cache memory is available for the target workload.
 3. The quality of answers when relevant information appears near the beginning, middle and end of long inputs.
 4. The latency and memory impact at your target prompt lengths.
 5. Whether retrieval and smaller, relevant chunks would work better than sending the entire document.
@@ -198,7 +198,7 @@ Define what a good result means before running the models. Depending on the task
 | Throughput | How many requests or output tokens can it serve under the target load? |
 | Resource use | What GPU memory and compute does the workload consume? |
 
-Use the same test cases, prompt, generation settings and serving conditions for each candidate. Record the exact model ID and revision, quantization, runtime version, hardware, and evaluation configuration. Otherwise, the comparison will be difficult to reproduce.
+Use the same test cases, prompt and serving conditions for each candidate. Explicitly set and record the generation parameters you intend to compare—do not rely on checkpoint defaults, which a serving runtime may load from `generation_config.json` (for example, when vLLM is configured with `--generation-config auto`). Record the exact model ID and revision, quantization, runtime version, hardware, and evaluation configuration. Otherwise, the comparison will be difficult to reproduce.
 
 For tasks where automated scoring is insufficient, have a reviewer compare outputs using a consistent rubric. Do not rely on a single subjective impression from a few prompts.
 
@@ -285,7 +285,9 @@ The right model is the one that meets your quality target within your operationa
 - [Hugging Face Hub: Model Cards](https://huggingface.co/docs/hub/model-cards)
 - [Hugging Face Hub: Model release checklist](https://huggingface.co/docs/hub/en/model-release-checklist)
 - [vLLM: Supported models](https://docs.vllm.ai/en/stable/models/supported_models/)
-- [vLLM: Parallelism and scaling](https://docs.vllm.ai/en/latest/serving/parallelism_scaling/)
+- [vLLM: Parallelism and scaling](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/)
+- [vLLM: Reasoning outputs](https://docs.vllm.ai/en/stable/features/reasoning_outputs/)
+- [vLLM: Structured outputs](https://docs.vllm.ai/en/stable/features/structured_outputs/)
 - [EleutherAI: LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness)
 
 ## Tested on
