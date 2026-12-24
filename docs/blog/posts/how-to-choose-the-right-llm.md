@@ -95,6 +95,8 @@ Not every AI workload needs a general-purpose generative LLM.
 | Image-and-text understanding | Vision-language model | Accuracy on your actual image types and visual tasks |
 | Speech workloads | Speech recognition, speech generation or audio-language model | Transcription quality, language coverage and end-to-end latency |
 
+For structured extraction, constrained decoding can help enforce the output format, but valid JSON is not necessarily correct JSON: validate the extracted values, required fields and treatment of missing information separately.
+
 A useful distinction for Retrieval-Augmented Generation (RAG): the generative LLM is only one component. An embedding model converts queries and documents into vectors for retrieval; a reranker can then score and reorder the retrieved candidates. Selecting a larger chat model will not fix poor retrieval. vLLM supports both generative models and pooling models used for tasks such as embeddings and scoring; check the supported-models documentation for the exact model, task and vLLM release rather than assuming every embedding or reranking checkpoint is supported.
 
 ## Shortlist model families, then inspect the exact checkpoint
